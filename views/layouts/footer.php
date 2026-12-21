@@ -1,7 +1,16 @@
+<?php
+/**
+ * Layout Footer & Modal Konfirmasi Global (frontend/views/layouts/footer.php)
+ *
+ * Menutup struktur layout utama, menampilkan footer ringkas,
+ * menyediakan dialog konfirmasi penghapusan global (POST + CSRF), dan memuat `script.js`.
+ */
+?>
             </main>
 
             <footer class="app-footer">
-                <p>INVENTRA. Sistem pencatatan inventaris internal.</p>
+                <p><strong>INVENTRA</strong> &middot; Sistem Manajemen Inventaris Internal.</p>
+                <span class="footer-note">Katalog &amp; Kontrol Stok</span>
             </footer>
         </div>
     </div>

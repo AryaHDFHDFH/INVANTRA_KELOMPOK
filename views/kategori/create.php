@@ -1,4 +1,12 @@
 <?php
+/**
+ * View Tambah Kategori (frontend/views/kategori/create.php)
+ *
+ * Dirender oleh `KategoriController::create()`.
+ * Form penambahan kategori baru dengan proteksi CSRF, validasi server-side,
+ * dan gaya panel Nordic Paper & Botanical Slate.
+ */
+
 $formErrors = is_array($errors ?? null) ? $errors : [];
 $values = is_array($old ?? null) ? $old : ['nama_kategori' => '', 'deskripsi' => ''];
 ?>

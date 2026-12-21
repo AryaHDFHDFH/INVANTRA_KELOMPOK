@@ -1,4 +1,11 @@
 <?php
+/**
+ * View Ubah Kategori (frontend/views/kategori/edit.php)
+ *
+ * Dirender oleh `KategoriController::edit()`.
+ * Form pembaruan data kategori berdasarkan ID dengan proteksi CSRF dan validasi server-side.
+ */
+
 $formErrors = is_array($errors ?? null) ? $errors : [];
 $recordId = (int) ($kategori['id'] ?? 0);
 $values = is_array($formData ?? null) ? $formData : ['nama_kategori' => '', 'deskripsi' => ''];

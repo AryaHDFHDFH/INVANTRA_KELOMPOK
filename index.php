@@ -3,8 +3,16 @@
 declare(strict_types=1);
 
 /**
- * Front Controller INVENTRA.
- * Kompatibel untuk PHP 7.4 hingga PHP 8.4+.
+ * Front Controller INVENTRA (frontend/index.php)
+ *
+ * Titik masuk tunggal (single entry point) untuk seluruh halaman frontend INVENTRA.
+ * Alur kerja:
+ * 1. Mengonfigurasi cookie sesi aman (HttpOnly, SameSite=Lax, strict mode).
+ * 2. Menentukan `BASE_URL` secara dinamis agar kompatibel dengan Laragon / subfolder.
+ * 3. Memuat helper, koneksi PDO, 4 Model backend, dan 5 Controller frontend.
+ * 4. Memetakan parameter query `?action=...` ke method Controller terkait.
+ *
+ * Jika ingin menambah halaman/aksi baru, daftarkan `case` baru di blok `switch ($action)`.
  */
 
 $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
@@ -44,7 +52,9 @@ require_once __DIR__ . '/controllers/BarangController.php';
 
 function renderSystemErrorPage(int $statusCode, string $title, string $message): void
 {
-    http_response_code($statusCode);
+    if (!headers_sent()) {
+        http_response_code($statusCode);
+    }
     $backUrl = isLoggedIn() ? appUrl('dashboard') : appUrl('login');
     $backLabel = isLoggedIn() ? 'Kembali ke Dashboard' : 'Kembali ke Halaman Masuk';
     ?>
@@ -54,12 +64,19 @@ function renderSystemErrorPage(int $statusCode, string $title, string $message):
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title><?= e($title) ?> | INVENTRA</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
         <link rel="stylesheet" href="<?= e(assetUrl('css/style.css')) ?>">
     </head>
     <body class="auth-body">
-        <main class="auth-shell">
+        <main class="error-shell">
             <section class="auth-card" role="alert">
-                <p class="brand-wordmark">INVENTRA</p>
+                <div class="auth-brand">
+                    <img src="<?= e(assetUrl('img/logo-inventra.svg')) ?>" alt="" width="36" height="36" class="brand-logo">
+                    <div>
+                        <p class="auth-brand-name">INVENTRA</p>
+                        <p class="auth-brand-sub">Inventory Control</p>
+                    </div>
+                </div>
                 <h1 class="auth-title"><?= e($title) ?></h1>
                 <p class="auth-subtitle"><?= e($message) ?></p>
                 <div class="form-actions">
@@ -79,7 +96,7 @@ try {
     renderSystemErrorPage(
         503,
         'Koneksi Database Belum Siap',
-        'Aplikasi belum dapat terhubung ke database db_inventaris. Pastikan konfigurasi koneksi PDO di folder backend sudah diselesaikan dan layanan MySQL aktif.'
+        'Aplikasi belum dapat terhubung ke database db_INVENTRA. Pastikan konfigurasi koneksi PDO di folder backend sudah benar dan layanan MySQL aktif.'
     );
 }
 
@@ -176,6 +193,11 @@ try {
         case 'barang':
             $controller = new BarangController($db);
             $controller->index();
+            break;
+
+        case 'barang_detail':
+            $controller = new BarangController($db);
+            $controller->detail();
             break;
 
         case 'barang_create':

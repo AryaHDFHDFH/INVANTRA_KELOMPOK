@@ -17,6 +17,10 @@ class KategoriController
 
         $pageTitle = 'Kategori';
         $activeMenu = 'kategori';
+        $breadcrumbs = [
+            ['label' => 'Dashboard', 'url' => appUrl('dashboard')],
+            ['label' => 'Kategori', 'url' => null],
+        ];
         $flash = consumeFlash();
         $errorMessage = null;
         $kategoriList = [];
@@ -38,6 +42,11 @@ class KategoriController
 
         $pageTitle = 'Tambah Kategori';
         $activeMenu = 'kategori';
+        $breadcrumbs = [
+            ['label' => 'Dashboard', 'url' => appUrl('dashboard')],
+            ['label' => 'Kategori', 'url' => appUrl('kategori')],
+            ['label' => 'Tambah Kategori', 'url' => null],
+        ];
         $flash = consumeFlash();
 
         $old = array_merge([
@@ -108,6 +117,11 @@ class KategoriController
 
         $pageTitle = 'Ubah Kategori';
         $activeMenu = 'kategori';
+        $breadcrumbs = [
+            ['label' => 'Dashboard', 'url' => appUrl('dashboard')],
+            ['label' => 'Kategori', 'url' => appUrl('kategori')],
+            ['label' => 'Ubah Kategori', 'url' => null],
+        ];
         $flash = consumeFlash();
 
         $formData = $old ?? [

@@ -17,6 +17,10 @@ class SupplierController
 
         $pageTitle = 'Supplier';
         $activeMenu = 'supplier';
+        $breadcrumbs = [
+            ['label' => 'Dashboard', 'url' => appUrl('dashboard')],
+            ['label' => 'Supplier', 'url' => null],
+        ];
         $flash = consumeFlash();
         $errorMessage = null;
         $supplierList = [];
@@ -38,6 +42,11 @@ class SupplierController
 
         $pageTitle = 'Tambah Supplier';
         $activeMenu = 'supplier';
+        $breadcrumbs = [
+            ['label' => 'Dashboard', 'url' => appUrl('dashboard')],
+            ['label' => 'Supplier', 'url' => appUrl('supplier')],
+            ['label' => 'Tambah Supplier', 'url' => null],
+        ];
         $flash = consumeFlash();
 
         $old = array_merge([
@@ -112,6 +121,11 @@ class SupplierController
 
         $pageTitle = 'Ubah Supplier';
         $activeMenu = 'supplier';
+        $breadcrumbs = [
+            ['label' => 'Dashboard', 'url' => appUrl('dashboard')],
+            ['label' => 'Supplier', 'url' => appUrl('supplier')],
+            ['label' => 'Ubah Supplier', 'url' => null],
+        ];
         $flash = consumeFlash();
 
         $formData = $old ?? [

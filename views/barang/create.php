@@ -3,7 +3,11 @@
  * View Tambah Barang (frontend/views/barang/create.php)
  *
  * Dirender oleh `BarangController::create()`.
- * Form penambahan barang baru dengan layout bersih 2 kolom yang konsisten dengan Edit Barang.
+ * Disusun menjadi 4 kelompok logis dalam layout 2 kolom:
+ * 1. Informasi Dasar Barang (kode & nama).
+ * 2. Kategori & Supplier (relasi master data).
+ * 3. Harga & Stok (stok aktual dan harga satuan dengan pratinjau langsung).
+ * 4. Gambar Barang (panel kanan sticky dengan drag-and-drop dan live preview).
  */
 
 $formErrors = is_array($errors ?? null) ? $errors : [];
@@ -18,22 +22,23 @@ $values = is_array($old ?? null) ? $old : [
     'harga' => '0',
 ];
 $missingMasterData = ($categories === [] || $suppliers === []);
-$currentStatus = stockStatusInfo((int) ($values['stok'] ?? 0));
 ?>
 <section class="page-header">
     <div>
         <h1 class="page-title">Tambah Barang</h1>
-        <p class="page-subtitle">Masukkan data barang baru ke katalog inventaris.</p>
+        <p class="page-subtitle">Lengkapi identitas barang, relasi kategori dan supplier, stok awal, harga satuan, serta foto produk.</p>
     </div>
     <div class="page-actions">
-        <a class="btn btn-secondary" href="<?= e(appUrl('barang')) ?>">Kembali</a>
+        <a class="btn btn-secondary" href="<?= e(appUrl('barang')) ?>">Kembali ke Daftar</a>
     </div>
 </section>
 
 <?php if ($missingMasterData): ?>
     <section class="panel empty-state" role="alert">
-        <h2 class="empty-title">Kategori atau supplier belum tersedia</h2>
-        <p class="empty-desc">Tambahkan minimal satu kategori dan satu supplier terlebih dahulu sebelum menambah barang.</p>
+        <h2 class="empty-title">Data master belum lengkap</h2>
+        <p class="empty-desc">
+            Untuk menambah barang, minimal harus tersedia satu kategori dan satu supplier di basis data.
+        </p>
         <div class="empty-actions">
             <?php if ($categories === []): ?>
                 <a class="btn btn-primary" href="<?= e(appUrl('kategori_create')) ?>">Tambah Kategori</a>
@@ -61,9 +66,16 @@ $currentStatus = stockStatusInfo((int) ($values['stok'] ?? 0));
     >
         <?= csrfField() ?>
 
-        <div class="panel sheet-card">
-            <div class="sheet-section">
-                <h2 class="sheet-section-title">Informasi Barang</h2>
+        <div class="form-sections-col">
+            <section class="panel form-section-card" aria-labelledby="sec-dasar">
+                <div class="form-section-head">
+                    <span class="section-step">01</span>
+                    <div>
+                        <h2 class="form-section-title" id="sec-dasar">Informasi Dasar Barang</h2>
+                        <p class="form-section-desc">Identitas unik untuk memudahkan pelacakan dan pencarian katalog.</p>
+                    </div>
+                </div>
+
                 <div class="form-grid-2">
                     <div class="form-field">
                         <label for="kode_barang" class="form-label">Kode Barang <span class="req-mark" aria-hidden="true">*</span></label>
@@ -73,7 +85,7 @@ $currentStatus = stockStatusInfo((int) ($values['stok'] ?? 0));
                             name="kode_barang"
                             class="form-input mono-num<?= !empty($formErrors['kode_barang']) ? ' is-invalid' : '' ?>"
                             value="<?= e($values['kode_barang'] ?? '') ?>"
-                            placeholder="BRG-001"
+                            placeholder="Contoh: BRG-001"
                             maxlength="30"
                             required
                             <?= !empty($formErrors['kode_barang']) ? 'aria-invalid="true" aria-describedby="err-kode-barang"' : '' ?>
@@ -91,7 +103,7 @@ $currentStatus = stockStatusInfo((int) ($values['stok'] ?? 0));
                             name="nama_barang"
                             class="form-input<?= !empty($formErrors['nama_barang']) ? ' is-invalid' : '' ?>"
                             value="<?= e($values['nama_barang'] ?? '') ?>"
-                            placeholder="Kertas HVS A4 80gsm"
+                            placeholder="Contoh: Kertas HVS A4 80gsm"
                             maxlength="150"
                             required
                             <?= !empty($formErrors['nama_barang']) ? 'aria-invalid="true" aria-describedby="err-nama-barang"' : '' ?>
@@ -99,6 +111,16 @@ $currentStatus = stockStatusInfo((int) ($values['stok'] ?? 0));
                         <?php if (!empty($formErrors['nama_barang'])): ?>
                             <p class="field-error" id="err-nama-barang" role="alert"><?= e($formErrors['nama_barang']) ?></p>
                         <?php endif; ?>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel form-section-card" aria-labelledby="sec-relasi">
+                <div class="form-section-head">
+                    <span class="section-step">02</span>
+                    <div>
+                        <h2 class="form-section-title" id="sec-relasi">Kategori &amp; Supplier</h2>
+                        <p class="form-section-desc">Hubungkan barang dengan klasifikasi kategori dan pemasok resmi.</p>
                     </div>
                 </div>
 
@@ -147,16 +169,20 @@ $currentStatus = stockStatusInfo((int) ($values['stok'] ?? 0));
                         <?php endif; ?>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="sheet-section">
-                <div class="sheet-section-row">
-                    <h2 class="sheet-section-title">Stok &amp; Harga</h2>
-                    <span class="status-badge <?= e($currentStatus['badge_class']) ?>" data-live-status-badge><?= e($currentStatus['label']) ?></span>
+            <section class="panel form-section-card" aria-labelledby="sec-stok-harga">
+                <div class="form-section-head">
+                    <span class="section-step">03</span>
+                    <div>
+                        <h2 class="form-section-title" id="sec-stok-harga">Harga &amp; Stok</h2>
+                        <p class="form-section-desc">Masukkan jumlah stok aktual dan harga satuan barang.</p>
+                    </div>
                 </div>
+
                 <div class="form-grid-2">
                     <div class="form-field">
-                        <label for="stok" class="form-label">Stok Awal <span class="req-mark" aria-hidden="true">*</span></label>
+                        <label for="stok" class="form-label">Jumlah Stok <span class="req-mark" aria-hidden="true">*</span></label>
                         <input
                             type="number"
                             id="stok"
@@ -193,57 +219,80 @@ $currentStatus = stockStatusInfo((int) ($values['stok'] ?? 0));
                         <?php endif; ?>
                     </div>
                 </div>
-            </div>
 
-            <div class="sheet-footer">
-                <a class="btn btn-secondary" href="<?= e(appUrl('barang')) ?>">Batal</a>
-                <button type="submit" class="btn btn-primary" data-loading-text="Menyimpan...">Simpan Barang</button>
-            </div>
+                <div class="live-calc-bar" aria-live="polite">
+                    <div class="live-calc-item">
+                        <span class="live-calc-label">Status Ketersediaan</span>
+                        <span class="status-badge badge-danger" data-live-status-badge>Stok Habis</span>
+                    </div>
+                    <div class="live-calc-item">
+                        <span class="live-calc-label">Pratinjau Harga Satuan</span>
+                        <span class="live-calc-value mono-num" data-live-price-value>Rp 0</span>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <aside class="form-media-col">
-            <div class="panel sheet-card sticky-card">
-                <div class="sheet-section">
-                    <h2 class="sheet-section-title">Foto Barang</h2>
-                    <div class="form-field">
-                        <div class="upload-box<?= !empty($formErrors['gambar']) ? ' is-invalid' : '' ?>" data-image-uploader>
-                            <input
-                                type="file"
-                                id="gambar"
-                                name="gambar"
-                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                                class="upload-input-sr"
-                                data-file-input
-                                <?= !empty($formErrors['gambar']) ? 'aria-invalid="true" aria-describedby="err-gambar"' : '' ?>
-                            >
+            <section class="panel form-section-card sticky-card" aria-labelledby="sec-gambar">
+                <div class="form-section-head">
+                    <span class="section-step">04</span>
+                    <div>
+                        <h2 class="form-section-title" id="sec-gambar">Gambar Barang</h2>
+                        <p class="form-section-desc">Opsional. Membantu identifikasi visual di daftar barang.</p>
+                    </div>
+                </div>
 
-                            <div class="upload-preview-card" data-preview-wrap hidden>
-                                <div class="upload-preview-frame">
-                                    <img src="" alt="Preview gambar barang" width="240" height="180" class="upload-preview-img" data-preview-img>
-                                </div>
-                                <div class="upload-preview-meta">
-                                    <p class="upload-file-name" data-file-name></p>
-                                    <p class="upload-file-size" data-file-size></p>
-                                    <div class="upload-preview-actions">
-                                        <button type="button" class="btn btn-secondary btn-sm" data-change-btn>Ganti Foto</button>
-                                        <button type="button" class="btn btn-danger-outline btn-sm" data-clear-btn>Batal</button>
-                                    </div>
-                                </div>
+                <div class="form-field">
+                    <div class="upload-box<?= !empty($formErrors['gambar']) ? ' is-invalid' : '' ?>" data-image-uploader>
+                        <input
+                            type="file"
+                            id="gambar"
+                            name="gambar"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            class="upload-input-sr"
+                            data-file-input
+                            <?= !empty($formErrors['gambar']) ? 'aria-invalid="true" aria-describedby="err-gambar"' : '' ?>
+                        >
+
+                        <div class="upload-preview-card" data-preview-wrap hidden>
+                            <div class="upload-preview-frame">
+                                <img src="" alt="Preview gambar barang" width="240" height="180" class="upload-preview-img" data-preview-img>
                             </div>
-
-                            <div class="upload-dropzone" data-upload-empty>
-                                <p class="upload-title">Unggah foto barang</p>
-                                <p class="upload-hint">Opsional &middot; JPG, PNG, WebP (maks. 2 MB)</p>
-                                <button type="button" class="btn btn-secondary btn-sm" data-pick-btn>Pilih File</button>
+                            <div class="upload-preview-meta">
+                                <p class="upload-file-name" data-file-name></p>
+                                <p class="upload-file-size" data-file-size></p>
+                                <div class="upload-preview-actions">
+                                    <button type="button" class="btn btn-secondary btn-sm" data-change-btn>Ganti Gambar</button>
+                                    <button type="button" class="btn btn-danger-outline btn-sm" data-clear-btn>Batalkan</button>
+                                </div>
                             </div>
                         </div>
 
-                        <p class="field-error" data-upload-error role="alert" <?= empty($formErrors['gambar']) ? 'hidden' : '' ?> id="err-gambar">
-                            <?= e($formErrors['gambar'] ?? '') ?>
-                        </p>
+                        <div class="upload-dropzone" data-upload-empty>
+                            <div class="upload-drop-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <p class="upload-title">Tarik gambar ke sini atau pilih file</p>
+                            <p class="upload-hint">Mendukung JPG, JPEG, PNG, atau WebP hingga 2 MB.</p>
+                            <button type="button" class="btn btn-secondary btn-sm" data-pick-btn>Pilih Gambar</button>
+                        </div>
                     </div>
+
+                    <p class="field-error" data-upload-error role="alert" <?= empty($formErrors['gambar']) ? 'hidden' : '' ?> id="err-gambar">
+                        <?= e($formErrors['gambar'] ?? '') ?>
+                    </p>
                 </div>
-            </div>
+
+                <div class="form-actions form-actions-stack">
+                    <button type="submit" class="btn btn-primary btn-full" data-loading-text="Menyimpan...">Simpan Barang</button>
+                    <a class="btn btn-secondary btn-full" href="<?= e(appUrl('barang')) ?>">Batal</a>
+                </div>
+            </section>
         </aside>
     </form>
 <?php endif; ?>

@@ -102,10 +102,6 @@ svg {
     max-width: 100%;
 }
 
-[hidden] {
-    display: none !important;
-}
-
 a {
     color: inherit;
     text-decoration: none;
@@ -291,45 +287,27 @@ select:disabled {
 }
 
 .password-wrap .form-input {
-    padding-right: 44px;
-}
-
-.password-wrap input[type="password"]::-ms-reveal,
-.password-wrap input[type="password"]::-ms-clear {
-    display: none;
+    padding-right: 46px;
 }
 
 .password-toggle {
     position: absolute;
-    top: 50%;
     right: 6px;
-    transform: translateY(-50%);
-    width: 34px;
-    height: 34px;
-    padding: 0;
+    width: 36px;
+    height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: transparent;
-    color: var(--text-muted);
-    transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
-}
-
-.password-toggle svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .password-toggle:hover {
     background: var(--bg-surface-muted);
-    color: var(--pine-primary);
-}
-
-.password-toggle:active {
-    transform: translateY(-50%) scale(0.94);
+    color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -684,7 +662,6 @@ select:disabled {
 
 .main-content {
     flex: 1;
-    min-width: 0;
     width: 100%;
     max-width: 1280px;
     margin: 0 auto;
@@ -1376,9 +1353,7 @@ select:disabled {
 }
 
 .table-panel {
-    min-width: 0;
-    max-width: 100%;
-    overflow: visible;
+    overflow: hidden;
 }
 
 .table-meta-bar {
@@ -1394,34 +1369,8 @@ select:disabled {
 }
 
 .table-wrap {
-    display: block;
     width: 100%;
-    max-width: 100%;
     overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #B4BEB8 transparent;
-}
-
-.table-wrap::-webkit-scrollbar {
-    height: 8px;
-}
-
-.table-wrap::-webkit-scrollbar-track {
-    background: var(--bg-surface-muted);
-    border-radius: 999px;
-}
-
-.table-wrap::-webkit-scrollbar-thumb {
-    background: #B4BEB8;
-    border-radius: 999px;
-}
-
-.table-wrap::-webkit-scrollbar-thumb:hover {
-    background: #8B9A92;
 }
 
 .data-table {
@@ -2259,320 +2208,6 @@ textarea.form-input {
 }
 
 /* ==========================================================================
-   8C. CLEAN SHEET FORMS (BARANG & SUPPLIER)
-   ========================================================================== */
-.page-title-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.count-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 28px;
-    height: 24px;
-    padding: 0 8px;
-    border-radius: 999px;
-    background: var(--bg-muted);
-    border: var(--border-subtle);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-.sheet-card {
-    padding: 0;
-    overflow: hidden;
-}
-
-.sheet-narrow {
-    max-width: 760px;
-}
-
-.sheet-section {
-    padding: 24px 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.sheet-section + .sheet-section {
-    border-top: var(--border-subtle);
-}
-
-.sheet-section-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.sheet-section-title {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: -0.01em;
-}
-
-.sheet-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    padding: 16px 26px;
-    background: #F8F9F6;
-    border-top: var(--border-subtle);
-}
-
-/* ==========================================================================
-   8D. UI ANIMATIONS & INTERACTIVE MOTION (CSS-ONLY)
-   ========================================================================== */
-@keyframes ambientDrift {
-    0% {
-        transform: translate3d(-4%, -2%, 0) scale(1);
-        opacity: 0.75;
-    }
-    50% {
-        transform: translate3d(4%, 3%, 0) scale(1.08);
-        opacity: 1;
-    }
-    100% {
-        transform: translate3d(-2%, 4%, 0) scale(1.03);
-        opacity: 0.85;
-    }
-}
-
-@keyframes fadeDownIn {
-    from {
-        opacity: 0;
-        transform: translateY(-16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes cardRiseIn {
-    from {
-        opacity: 0;
-        transform: translateY(26px) scale(0.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes subtleFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes barExpandX {
-    from {
-        transform: scaleX(0);
-    }
-    to {
-        transform: scaleX(1);
-    }
-}
-
-@keyframes modalPopIn {
-    from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Login ambient background & staggered card entrance */
-.auth-body {
-    position: relative;
-    overflow-x: hidden;
-}
-
-.auth-body::before {
-    content: "";
-    position: fixed;
-    inset: -20% -10% auto -10%;
-    height: 70vh;
-    pointer-events: none;
-    z-index: 0;
-    background:
-        radial-gradient(circle at 30% 35%, rgba(31, 92, 78, 0.14), transparent 52%),
-        radial-gradient(circle at 72% 28%, rgba(194, 89, 42, 0.10), transparent 48%);
-    animation: ambientDrift 12s ease-in-out infinite alternate;
-}
-
-.auth-shell {
-    position: relative;
-    z-index: 1;
-}
-
-.auth-brand-top {
-    animation: fadeDownIn 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.auth-card {
-    animation: cardRiseIn 620ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
-    transition: box-shadow 240ms ease, transform 240ms ease;
-}
-
-.auth-card:hover {
-    box-shadow: 0 18px 40px rgba(22, 48, 43, 0.10), 0 4px 10px rgba(22, 48, 43, 0.05);
-}
-
-.auth-card .form-field:nth-of-type(1) {
-    animation: subtleFadeUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
-}
-
-.auth-card .form-field:nth-of-type(2) {
-    animation: subtleFadeUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
-}
-
-.auth-submit-row {
-    animation: subtleFadeUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both;
-}
-
-.auth-footer-note {
-    animation: subtleFadeUp 520ms ease-out 360ms both;
-}
-
-/* Workspace staggered entrance */
-@keyframes opacityOnlyIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.main-content > .page-header,
-.main-content > .hero-banner,
-.main-content > .form-layout-split,
-.main-content > .detail-grid,
-.main-content > .stock-strip {
-    animation: subtleFadeUp 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.main-content > .panel {
-    min-width: 0;
-    max-width: 100%;
-    animation: opacityOnlyIn 360ms ease-out both;
-}
-
-.kpi-card {
-    animation: cardRiseIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, border-color 220ms ease;
-}
-
-.kpi-card:nth-child(1) { animation-delay: 70ms; }
-.kpi-card:nth-child(2) { animation-delay: 160ms; }
-.kpi-card:nth-child(3) { animation-delay: 250ms; }
-
-.kpi-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(22, 48, 43, 0.10);
-}
-
-.stock-alert-card {
-    animation: subtleFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, border-color 220ms ease;
-}
-
-.stock-alert-card:nth-child(1) { animation-delay: 160ms; }
-.stock-alert-card:nth-child(2) { animation-delay: 240ms; }
-.stock-alert-card:nth-child(3) { animation-delay: 320ms; }
-
-.stock-alert-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(22, 48, 43, 0.09);
-}
-
-.insights-grid > .panel:nth-child(1) {
-    animation: subtleFadeUp 540ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
-}
-
-.insights-grid > .panel:nth-child(2) {
-    animation: subtleFadeUp 540ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
-}
-
-/* Smooth bar growth on Dashboard */
-.health-seg,
-.cat-bar-fill {
-    transform-origin: left center;
-    animation: barExpandX 900ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
-}
-
-/* Tactile hover & press interactions */
-.brand-logo {
-    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.brand-logo:hover {
-    transform: scale(1.07) rotate(-3deg);
-}
-
-.nav-link {
-    transition: background 180ms ease, color 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.nav-link:hover {
-    transform: translateX(5px);
-}
-
-.btn {
-    position: relative;
-    overflow: hidden;
-    transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
-}
-
-.btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
-    transform: translateX(-120%);
-    transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: none;
-}
-
-.btn-primary:hover::after {
-    transform: translateX(120%);
-}
-
-.btn-primary:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(31, 92, 78, 0.24);
-}
-
-.btn:active:not(:disabled) {
-    transform: scale(0.97);
-}
-
-.data-table tbody tr {
-    transition: background-color 160ms ease;
-}
-
-.alert {
-    animation: subtleFadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.modal-card {
-    animation: modalPopIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* ==========================================================================
    9. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1080px) {
@@ -2660,20 +2295,6 @@ textarea.form-input {
         display: none;
     }
 
-    .table-wrap .data-table {
-        min-width: max-content;
-    }
-
-    .data-table thead th,
-    .data-table tbody td {
-        padding: 11px 12px;
-        white-space: nowrap;
-    }
-
-    .data-table .col-actions {
-        padding-right: 16px;
-    }
-
     .mobile-card-list {
         display: flex;
     }
@@ -2681,16 +2302,6 @@ textarea.form-input {
     .detail-dl-row {
         grid-template-columns: 1fr;
         gap: 2px;
-    }
-
-    .sheet-section {
-        padding: 18px 16px;
-    }
-
-    .sheet-footer {
-        padding: 14px 16px;
-        flex-direction: column-reverse;
-        align-items: stretch;
     }
 
     .app-footer {

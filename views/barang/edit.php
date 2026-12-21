@@ -3,8 +3,7 @@
  * View Ubah Barang (frontend/views/barang/edit.php)
  *
  * Dirender oleh `BarangController::edit()`.
- * Form pembaruan data barang dengan layout bersih 2 kolom (data utama + foto produk),
- * proteksi CSRF, validasi server-side, dan kontrol gambar tersimpan.
+ * Menampilkan gambar lama secara penuh serta menyediakan opsi ganti/batalkan/hapus gambar.
  */
 
 $formErrors = is_array($errors ?? null) ? $errors : [];
@@ -21,22 +20,15 @@ $values = is_array($formData ?? null) ? $formData : [
     'stok' => '0',
     'harga' => '0',
 ];
-$currentStok = (int) ($values['stok'] ?? 0);
-$currentStatus = stockStatusInfo($currentStok);
 ?>
 <section class="page-header">
     <div>
-        <h1 class="page-title">Edit Barang</h1>
-        <p class="page-subtitle">
-            <span class="mono-num"><?= e((string) ($values['kode_barang'] ?? '')) ?></span>
-            <?php if (!empty($values['nama_barang'])): ?>
-                &middot; <?= e((string) $values['nama_barang']) ?>
-            <?php endif; ?>
-        </p>
+        <h1 class="page-title">Ubah Barang</h1>
+        <p class="page-subtitle">Perbarui informasi barang, kategori, supplier, jumlah stok, harga satuan, maupun gambar tersimpan.</p>
     </div>
     <div class="page-actions">
-        <a class="btn btn-ghost" href="<?= e(appUrl('barang_detail', ['id' => $recordId])) ?>">Detail</a>
-        <a class="btn btn-secondary" href="<?= e(appUrl('barang')) ?>">Kembali</a>
+        <a class="btn btn-ghost" href="<?= e(appUrl('barang_detail', ['id' => $recordId])) ?>">Lihat Detail</a>
+        <a class="btn btn-secondary" href="<?= e(appUrl('barang')) ?>">Kembali ke Daftar</a>
     </div>
 </section>
 
@@ -58,9 +50,16 @@ $currentStatus = stockStatusInfo($currentStok);
     <?= csrfField() ?>
     <input type="hidden" name="id" value="<?= e((string) $recordId) ?>">
 
-    <div class="panel sheet-card">
-        <div class="sheet-section">
-            <h2 class="sheet-section-title">Informasi Barang</h2>
+    <div class="form-sections-col">
+        <section class="panel form-section-card" aria-labelledby="sec-dasar">
+            <div class="form-section-head">
+                <span class="section-step">01</span>
+                <div>
+                    <h2 class="form-section-title" id="sec-dasar">Informasi Dasar Barang</h2>
+                    <p class="form-section-desc">Perbarui kode unik atau nama barang sesuai catatan inventaris terbaru.</p>
+                </div>
+            </div>
+
             <div class="form-grid-2">
                 <div class="form-field">
                     <label for="kode_barang" class="form-label">Kode Barang <span class="req-mark" aria-hidden="true">*</span></label>
@@ -70,7 +69,7 @@ $currentStatus = stockStatusInfo($currentStok);
                         name="kode_barang"
                         class="form-input mono-num<?= !empty($formErrors['kode_barang']) ? ' is-invalid' : '' ?>"
                         value="<?= e($values['kode_barang'] ?? '') ?>"
-                        placeholder="BRG-001"
+                        placeholder="Contoh: BRG-001"
                         maxlength="30"
                         required
                         <?= !empty($formErrors['kode_barang']) ? 'aria-invalid="true" aria-describedby="err-kode-barang"' : '' ?>
@@ -88,7 +87,7 @@ $currentStatus = stockStatusInfo($currentStok);
                         name="nama_barang"
                         class="form-input<?= !empty($formErrors['nama_barang']) ? ' is-invalid' : '' ?>"
                         value="<?= e($values['nama_barang'] ?? '') ?>"
-                        placeholder="Kertas HVS A4 80gsm"
+                        placeholder="Contoh: Kertas HVS A4 80gsm"
                         maxlength="150"
                         required
                         <?= !empty($formErrors['nama_barang']) ? 'aria-invalid="true" aria-describedby="err-nama-barang"' : '' ?>
@@ -96,6 +95,16 @@ $currentStatus = stockStatusInfo($currentStok);
                     <?php if (!empty($formErrors['nama_barang'])): ?>
                         <p class="field-error" id="err-nama-barang" role="alert"><?= e($formErrors['nama_barang']) ?></p>
                     <?php endif; ?>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel form-section-card" aria-labelledby="sec-relasi">
+            <div class="form-section-head">
+                <span class="section-step">02</span>
+                <div>
+                    <h2 class="form-section-title" id="sec-relasi">Kategori &amp; Supplier</h2>
+                    <p class="form-section-desc">Sesuaikan relasi kategori dan pemasok apabila terjadi perubahan.</p>
                 </div>
             </div>
 
@@ -144,16 +153,20 @@ $currentStatus = stockStatusInfo($currentStok);
                     <?php endif; ?>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="sheet-section">
-            <div class="sheet-section-row">
-                <h2 class="sheet-section-title">Stok &amp; Harga</h2>
-                <span class="status-badge <?= e($currentStatus['badge_class']) ?>" data-live-status-badge><?= e($currentStatus['label']) ?></span>
+        <section class="panel form-section-card" aria-labelledby="sec-stok-harga">
+            <div class="form-section-head">
+                <span class="section-step">03</span>
+                <div>
+                    <h2 class="form-section-title" id="sec-stok-harga">Harga &amp; Stok</h2>
+                    <p class="form-section-desc">Perbarui jumlah stok aktual dan harga satuan barang.</p>
+                </div>
             </div>
+
             <div class="form-grid-2">
                 <div class="form-field">
-                    <label for="stok" class="form-label">Stok <span class="req-mark" aria-hidden="true">*</span></label>
+                    <label for="stok" class="form-label">Jumlah Stok <span class="req-mark" aria-hidden="true">*</span></label>
                     <input
                         type="number"
                         id="stok"
@@ -190,75 +203,98 @@ $currentStatus = stockStatusInfo($currentStok);
                     <?php endif; ?>
                 </div>
             </div>
-        </div>
 
-        <div class="sheet-footer">
-            <a class="btn btn-secondary" href="<?= e(appUrl('barang')) ?>">Batal</a>
-            <button type="submit" class="btn btn-primary" data-loading-text="Menyimpan...">Simpan Perubahan</button>
-        </div>
+            <div class="live-calc-bar" aria-live="polite">
+                <div class="live-calc-item">
+                    <span class="live-calc-label">Status Ketersediaan</span>
+                    <span class="status-badge badge-danger" data-live-status-badge>Stok Habis</span>
+                </div>
+                <div class="live-calc-item">
+                    <span class="live-calc-label">Pratinjau Harga Satuan</span>
+                    <span class="live-calc-value mono-num" data-live-price-value>Rp 0</span>
+                </div>
+            </div>
+        </section>
     </div>
 
     <aside class="form-media-col">
-        <div class="panel sheet-card sticky-card">
-            <div class="sheet-section">
-                <h2 class="sheet-section-title">Foto Barang</h2>
-                <div class="form-field">
-                    <div
-                        class="upload-box<?= !empty($formErrors['gambar']) ? ' is-invalid' : '' ?>"
-                        data-image-uploader
-                        data-existing-url="<?= e($savedImageUrl ?? '') ?>"
-                        data-existing-name="<?= e($savedImageName ?? '') ?>"
+        <section class="panel form-section-card sticky-card" aria-labelledby="sec-gambar">
+            <div class="form-section-head">
+                <span class="section-step">04</span>
+                <div>
+                    <h2 class="form-section-title" id="sec-gambar">Gambar Barang</h2>
+                    <p class="form-section-desc">Biarkan kosong jika ingin mempertahankan gambar tersimpan.</p>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <div
+                    class="upload-box<?= !empty($formErrors['gambar']) ? ' is-invalid' : '' ?>"
+                    data-image-uploader
+                    data-existing-url="<?= e($savedImageUrl ?? '') ?>"
+                    data-existing-name="<?= e($savedImageName ?? '') ?>"
+                >
+                    <input
+                        type="file"
+                        id="gambar"
+                        name="gambar"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        class="upload-input-sr"
+                        data-file-input
+                        <?= !empty($formErrors['gambar']) ? 'aria-invalid="true" aria-describedby="err-gambar"' : '' ?>
                     >
-                        <input
-                            type="file"
-                            id="gambar"
-                            name="gambar"
-                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                            class="upload-input-sr"
-                            data-file-input
-                            <?= !empty($formErrors['gambar']) ? 'aria-invalid="true" aria-describedby="err-gambar"' : '' ?>
-                        >
 
-                        <div class="upload-preview-card" data-preview-wrap <?= $savedImageUrl === null ? 'hidden' : '' ?>>
-                            <div class="upload-preview-frame">
-                                <img
-                                    src="<?= e($savedImageUrl ?? '') ?>"
-                                    alt="Preview gambar barang"
-                                    width="240"
-                                    height="180"
-                                    class="upload-preview-img"
-                                    data-preview-img
-                                >
-                            </div>
-                            <div class="upload-preview-meta">
-                                <p class="upload-file-name" data-file-name><?= $savedImageUrl !== null ? e($savedImageName ?? 'Foto tersimpan') : '' ?></p>
-                                <p class="upload-file-size" data-file-size><?= $savedImageUrl !== null ? 'Foto saat ini' : '' ?></p>
-                                <div class="upload-preview-actions">
-                                    <button type="button" class="btn btn-secondary btn-sm" data-change-btn>Ganti Foto</button>
-                                    <button type="button" class="btn btn-danger-outline btn-sm" data-clear-btn <?= $savedImageUrl !== null ? 'hidden' : '' ?>>Batal</button>
-                                </div>
-                            </div>
+                    <div class="upload-preview-card" data-preview-wrap <?= $savedImageUrl === null ? 'hidden' : '' ?>>
+                        <div class="upload-preview-frame">
+                            <img
+                                src="<?= e($savedImageUrl ?? '') ?>"
+                                alt="Preview gambar barang"
+                                width="240"
+                                height="180"
+                                class="upload-preview-img"
+                                data-preview-img
+                            >
                         </div>
-
-                        <div class="upload-dropzone" data-upload-empty <?= $savedImageUrl !== null ? 'hidden' : '' ?>>
-                            <p class="upload-title">Unggah foto barang</p>
-                            <p class="upload-hint">JPG, PNG, atau WebP (maks. 2 MB)</p>
-                            <button type="button" class="btn btn-secondary btn-sm" data-pick-btn>Pilih File</button>
+                        <div class="upload-preview-meta">
+                            <p class="upload-file-name" data-file-name><?= $savedImageUrl !== null ? e($savedImageName ?? 'Gambar tersimpan') : '' ?></p>
+                            <p class="upload-file-size" data-file-size><?= $savedImageUrl !== null ? 'Gambar tersimpan saat ini (dipertahankan).' : '' ?></p>
+                            <div class="upload-preview-actions">
+                                <button type="button" class="btn btn-secondary btn-sm" data-change-btn>Ganti Gambar</button>
+                                <button type="button" class="btn btn-danger-outline btn-sm" data-clear-btn <?= $savedImageUrl !== null ? 'hidden' : '' ?>>Batalkan Pilihan</button>
+                            </div>
                         </div>
                     </div>
 
-                    <?php if ($savedImageUrl !== null): ?>
-                        <label class="checkbox-field" for="hapus_gambar">
-                            <input type="checkbox" id="hapus_gambar" name="hapus_gambar" value="1" data-remove-existing>
-                            <span>Hapus foto saat ini</span>
-                        </label>
-                    <?php endif; ?>
-
-                    <p class="field-error" data-upload-error role="alert" <?= empty($formErrors['gambar']) ? 'hidden' : '' ?> id="err-gambar">
-                        <?= e($formErrors['gambar'] ?? '') ?>
-                    </p>
+                    <div class="upload-dropzone" data-upload-empty <?= $savedImageUrl !== null ? 'hidden' : '' ?>>
+                        <div class="upload-drop-icon" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <p class="upload-title">Belum ada gambar tersimpan</p>
+                        <p class="upload-hint">Tarik file ke sini atau pilih JPG, JPEG, PNG, WebP (maks. 2 MB).</p>
+                        <button type="button" class="btn btn-secondary btn-sm" data-pick-btn>Pilih Gambar</button>
+                    </div>
                 </div>
+
+                <?php if ($savedImageUrl !== null): ?>
+                    <label class="checkbox-field" for="hapus_gambar">
+                        <input type="checkbox" id="hapus_gambar" name="hapus_gambar" value="1" data-remove-existing>
+                        <span>Hapus gambar tersimpan saat memperbarui data</span>
+                    </label>
+                <?php endif; ?>
+
+                <p class="field-error" data-upload-error role="alert" <?= empty($formErrors['gambar']) ? 'hidden' : '' ?> id="err-gambar">
+                    <?= e($formErrors['gambar'] ?? '') ?>
+                </p>
             </div>
-        </div>
+
+            <div class="form-actions form-actions-stack">
+                <button type="submit" class="btn btn-primary btn-full" data-loading-text="Memperbarui...">Perbarui Barang</button>
+                <a class="btn btn-secondary btn-full" href="<?= e(appUrl('barang')) ?>">Batal</a>
+            </div>
+        </section>
     </aside>
 </form>

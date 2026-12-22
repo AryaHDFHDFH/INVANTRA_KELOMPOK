@@ -38,12 +38,6 @@ define('BASE_URL', rtrim($scriptDir, '/') === '/' ? '' : rtrim($scriptDir, '/'))
 
 require_once __DIR__ . '/helpers/auth.php';
 
-require_once __DIR__ . '/../backend/config/database.php';
-require_once __DIR__ . '/../backend/models/User.php';
-require_once __DIR__ . '/../backend/models/Kategori.php';
-require_once __DIR__ . '/../backend/models/Supplier.php';
-require_once __DIR__ . '/../backend/models/Barang.php';
-
 require_once __DIR__ . '/controllers/AuthController.php';
 require_once __DIR__ . '/controllers/DashboardController.php';
 require_once __DIR__ . '/controllers/KategoriController.php';

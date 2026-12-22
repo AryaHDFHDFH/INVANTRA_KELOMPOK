@@ -37,6 +37,13 @@ $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.p
 define('BASE_URL', rtrim($scriptDir, '/') === '/' ? '' : rtrim($scriptDir, '/'));
 
 require_once __DIR__ . '/helpers/auth.php';
+require_once __DIR__ . '/helpers/auth.php';
+
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/models/User.php';
+require_once __DIR__ . '/models/Kategori.php';
+require_once __DIR__ . '/models/Supplier.php';
+require_once __DIR__ . '/models/Barang.php';
 
 require_once __DIR__ . '/controllers/AuthController.php';
 require_once __DIR__ . '/controllers/DashboardController.php';

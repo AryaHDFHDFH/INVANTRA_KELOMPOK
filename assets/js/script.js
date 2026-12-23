@@ -357,12 +357,14 @@
         });
     });
 
-    // 6. Kalkulasi langsung Status Ketersediaan & Pratinjau Harga Satuan pada Form Barang
+    // 6. Kalkulasi langsung Status Ketersediaan & Pratinjau Harga Satuan dan Harga Jual pada Form Barang
     document.querySelectorAll('[data-barang-form]').forEach(function (form) {
         var stokInput = form.querySelector('[data-stok-input]');
         var hargaInput = form.querySelector('[data-harga-input]');
         var statusBadge = form.querySelector('[data-live-status-badge]');
         var priceValueEl = form.querySelector('[data-live-price-value]');
+        var hargaJualInput = form.querySelector('[data-harga-jual-input]');
+        var jualValueEl = form.querySelector('[data-live-jual-value]');
 
         if (!stokInput || !statusBadge) return;
 
@@ -392,11 +394,20 @@
                 if (isNaN(harga) || harga < 0) harga = 0;
                 priceValueEl.textContent = formatRupiahJs(harga);
             }
+
+            if (jualValueEl && hargaJualInput) {
+                var hargaJual = parseFloat(hargaJualInput.value);
+                if (isNaN(hargaJual) || hargaJual < 0) hargaJual = 0;
+                jualValueEl.textContent = formatRupiahJs(hargaJual);
+            }
         }
 
         stokInput.addEventListener('input', updateLiveCalc);
         if (hargaInput) {
             hargaInput.addEventListener('input', updateLiveCalc);
+        }
+        if (hargaJualInput) {
+            hargaJualInput.addEventListener('input', updateLiveCalc);
         }
         updateLiveCalc();
     });

@@ -173,8 +173,8 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                     <option value="nama_desc" <?= $activeFilters['sort'] === 'nama_desc' ? 'selected' : '' ?>>Nama (Z-A)</option>
                     <option value="stok_asc" <?= $activeFilters['sort'] === 'stok_asc' ? 'selected' : '' ?>>Stok Terendah</option>
                     <option value="stok_desc" <?= $activeFilters['sort'] === 'stok_desc' ? 'selected' : '' ?>>Stok Tertinggi</option>
-                    <option value="harga_asc" <?= $activeFilters['sort'] === 'harga_asc' ? 'selected' : '' ?>>Harga Terendah</option>
-                    <option value="harga_desc" <?= $activeFilters['sort'] === 'harga_desc' ? 'selected' : '' ?>>Harga Tertinggi</option>
+                    <option value="harga_asc" <?= $activeFilters['sort'] === 'harga_asc' ? 'selected' : '' ?>>Harga Jual Terendah</option>
+                    <option value="harga_desc" <?= $activeFilters['sort'] === 'harga_desc' ? 'selected' : '' ?>>Harga Jual Tertinggi</option>
                 </select>
             </div>
 
@@ -229,7 +229,6 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                             <th scope="col">Barang</th>
                             <th scope="col">Kategori</th>
                             <th scope="col">Supplier</th>
-                            <th scope="col" class="col-num">Harga</th>
                             <th scope="col" class="col-num">Harga Jual</th>
                             <th scope="col" class="col-num">Stok</th>
                             <th scope="col">Status</th>
@@ -281,7 +280,6 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                                 </td>
                                 <td><span class="category-pill"><?= e($namaKategori) ?></span></td>
                                 <td class="cell-muted"><?= e($namaSupplier) ?></td>
-                                <td class="col-num mono-num"><?= e(formatRupiah($harga)) ?></td>
                                 <td class="col-num mono-num"><?= e(formatRupiah($hargaJual)) ?></td>
                                 <td class="col-num mono-num cell-strong"><?= e(number_format($stok, 0, ',', '.')) ?></td>
                                 <td>
@@ -369,7 +367,7 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                                 <dd><?= e($namaSupplier) ?></dd>
                             </div>
                             <div>
-                                <dt>Harga</dt>
+                                <dt>Harga Satuan</dt>
                                 <dd class="mono-num"><?= e(formatRupiah($harga)) ?></dd>
                             </div>
                             <div>

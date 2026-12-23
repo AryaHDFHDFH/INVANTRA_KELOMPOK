@@ -57,7 +57,7 @@ class Barang
         $stmt->bindParam(':supplier_id', $data['supplier_id'], PDO::PARAM_INT);
         $stmt->bindParam(':stok', $data['stok'], PDO::PARAM_INT);
         $stmt->bindParam(':harga', $data['harga'], PDO::PARAM_STR); // PDO tidak punya tipe desimal
-        $stmt->bindParam(':harga_jual', $data['harga_jual'], PDO::PARAM_STR); // Jika ada kolom harga_jual
+        $stmt->bindParam(':harga_jual', $data['harga_jual'], PDO::PARAM_STR);
         $stmt->bindParam(':gambar', $data['gambar'], PDO::PARAM_STR);
 
         return $stmt->execute();
@@ -84,7 +84,7 @@ class Barang
         $stmt->bindParam(':supplier_id', $data['supplier_id'], PDO::PARAM_INT);
         $stmt->bindParam(':stok', $data['stok'], PDO::PARAM_INT);
         $stmt->bindParam(':harga', $data['harga'], PDO::PARAM_STR);
-        $stmt->bindParam(':harga_jual', $data['harga_jual'], PDO::PARAM_STR); // Jika ada kolom harga_jual
+        $stmt->bindParam(':harga_jual', $data['harga_jual'], PDO::PARAM_STR);
         $stmt->bindParam(':gambar', $data['gambar'], PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
@@ -136,7 +136,7 @@ class Barang
 
         $metrics = $stmt->fetch();
 
-        // Tidak dihitung karena tabel hanya menyimpan harga jual, bukan harga beli
+        // Tidak dihitung karena dashboard tidak menampilkan nilai inventaris
         $metrics['total_nilai_inventaris'] = null;
 
         return $metrics;
@@ -252,8 +252,8 @@ class Barang
             'nama_desc' => 'barang.nama_barang DESC, barang.id DESC',
             'stok_asc' => 'barang.stok ASC, barang.id ASC',
             'stok_desc' => 'barang.stok DESC, barang.id DESC',
-            'harga_asc' => 'barang.harga ASC, barang.id ASC',
-            'harga_desc' => 'barang.harga DESC, barang.id DESC',
+            'harga_asc' => 'barang.harga_jual ASC, barang.id ASC',
+            'harga_desc' => 'barang.harga_jual DESC, barang.id DESC',
         ];
         $urutan = $daftarUrutan[$filters['sort']] ?? $daftarUrutan['terbaru'];
 

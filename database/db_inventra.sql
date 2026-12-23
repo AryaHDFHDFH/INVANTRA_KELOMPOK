@@ -44,12 +44,14 @@ CREATE TABLE barang (
     supplier_id INT UNSIGNED  NOT NULL,
     stok        INT UNSIGNED  NOT NULL DEFAULT 0,
     harga       DECIMAL(15,2) NOT NULL DEFAULT 0,
+    harga_jual  DECIMAL(15,2) NOT NULL DEFAULT 0,
     gambar      VARCHAR(255)  NULL,  -- hanya nama file, gambarnya ada di uploads/barang/
     created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     UNIQUE KEY uq_barang_kode (kode_barang),
     CONSTRAINT chk_barang_harga CHECK (harga >= 0),
+    CONSTRAINT chk_barang_harga_jual CHECK (harga_jual >= 0),
     CONSTRAINT fk_barang_kategori FOREIGN KEY (kategori_id) REFERENCES kategori (id)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_barang_supplier FOREIGN KEY (supplier_id) REFERENCES supplier (id)

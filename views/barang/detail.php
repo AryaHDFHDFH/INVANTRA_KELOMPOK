@@ -67,8 +67,8 @@ $status = stockStatusInfo($stok);
                 <p class="detail-kpi-hint"><?= e($status['hint']) ?></p>
             </article>
             <article class="panel detail-kpi-card">
-                <p class="detail-kpi-label">Harga Satuan</p>
-                <p class="detail-kpi-value mono-num"><?= e(formatRupiah($harga)) ?></p>
+                <p class="detail-kpi-label">Harga Jual</p>
+                <p class="detail-kpi-value mono-num"><?= e(formatRupiah($hargaJual)) ?></p>
                 <p class="detail-kpi-hint">Harga tercatat pada katalog barang.</p>
             </article>
         </div>
@@ -95,6 +95,10 @@ $status = stockStatusInfo($stok);
                 <div class="detail-dl-row">
                     <dt>Harga Satuan</dt>
                     <dd class="mono-num"><?= e(formatRupiah($harga)) ?></dd>
+                </div>
+                <div class="detail-dl-row">
+                    <dt>Harga Jual</dt>
+                    <dd class="mono-num"><?= e(formatRupiah($hargaJual)) ?></dd>
                 </div>
                 <div class="detail-dl-row">
                     <dt>Dicatat Pada</dt>

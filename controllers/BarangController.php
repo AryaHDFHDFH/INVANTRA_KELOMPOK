@@ -448,7 +448,7 @@ class BarangController
         }
 
         if (!is_numeric($raw['harga']) || (float) $raw['harga'] < 0) {
-            $errors['harga'] = 'Harga satuan/jual harus berupa angka 0 atau lebih.';
+            $errors['harga'] = 'Harga satuan harus berupa angka 0 atau lebih.';
         }
         if (!is_numeric($raw['harga_jual']) || (float) $raw['harga_jual'] < 0) {
             $errors['harga_jual'] = 'Harga jual harus berupa angka 0 atau lebih.';

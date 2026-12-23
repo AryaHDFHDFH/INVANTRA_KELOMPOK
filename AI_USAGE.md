@@ -35,6 +35,7 @@ Dokumen ini mencatat bagian proyek yang dikerjakan dengan bantuan AI, cara hasil
 | `models/Supplier.php` | Review dan kode `countAll()` | Menulis constructor dan lima method CRUD dengan mengikuti pola `Kategori.php` |
 | `models/Barang.php` | Kode CRUD, JOIN, statistik, pencarian, dan pagination | Memasang dan menguji setiap tahap |
 | `index.php` | Menemukan lima baris `require_once` yang hilang dan memberi perbaikannya | Menerapkan perbaikan path |
+| Tampilan harga jual dan CSS halaman supplier | Menemukan masalah tampilan dan memberi perbaikannya | Menambahkan harga jual di database dan MVC, lalu memasang perbaikan |
 | `AI_USAGE.md` | Draf dokumen ini | Memeriksa isinya |
 
 AI juga membuat skrip uji sementara (`uji_*.php`). Skrip tersebut tidak termasuk dalam aplikasi.

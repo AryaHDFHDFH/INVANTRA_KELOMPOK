@@ -20,6 +20,7 @@ $values = is_array($old ?? null) ? $old : [
     'supplier_id' => '',
     'stok' => '0',
     'harga' => '0',
+    'harga_jual' => '0',
 ];
 $missingMasterData = ($categories === [] || $suppliers === []);
 ?>
@@ -214,8 +215,24 @@ $missingMasterData = ($categories === [] || $suppliers === []);
                             data-harga-input
                             <?= !empty($formErrors['harga']) ? 'aria-invalid="true" aria-describedby="err-harga"' : '' ?>
                         >
+
+                        <label for="harga_jual" class="form-label">Harga Jual (Rp) <span class="req-mark" aria-hidden="true">*</span></label>
+                        <input
+                            type="number"
+                            id="harga_jual"
+                            name="harga_jual"
+                            class="form-input mono-num<?= !empty($formErrors['harga_jual']) ? ' is-invalid' : '' ?>"
+                            value="<?= e((string) ($values['harga_jual'] ?? '0')) ?>"
+                            min="0"
+                            step="0.01"
+                            required
+                            data-harga-jual-input
+                            <?= !empty($formErrors['harga_jual']) ? 'aria-invalid="true" aria-describedby="err-harga-jual"' : '' ?>
                         <?php if (!empty($formErrors['harga'])): ?>
                             <p class="field-error" id="err-harga" role="alert"><?= e($formErrors['harga']) ?></p>
+                        <?php endif; ?>
+                        <?php if (!empty($formErrors['harga_jual'])): ?>
+                            <p class="field-error" id="err-harga-jual" role="alert"><?= e($formErrors['harga_jual']) ?></p>
                         <?php endif; ?>
                     </div>
                 </div>

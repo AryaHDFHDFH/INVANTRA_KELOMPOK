@@ -230,6 +230,7 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                             <th scope="col">Kategori</th>
                             <th scope="col">Supplier</th>
                             <th scope="col" class="col-num">Harga</th>
+                            <th scope="col" class="col-num">Harga Jual</th>
                             <th scope="col" class="col-num">Stok</th>
                             <th scope="col">Status</th>
                             <th scope="col" class="col-actions">Aksi</th>
@@ -245,6 +246,7 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                             $namaSupplier = (string) ($row['nama_supplier'] ?? '');
                             $stok = (int) ($row['stok'] ?? 0);
                             $harga = $row['harga'] ?? 0;
+                            $hargaJual = $row['harga_jual'] ?? 0;
                             $thumbUrl = barangImageUrl(isset($row['gambar']) ? (string) $row['gambar'] : null);
                             $status = stockStatusInfo($stok);
                             ?>
@@ -280,6 +282,7 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                                 <td><span class="category-pill"><?= e($namaKategori) ?></span></td>
                                 <td class="cell-muted"><?= e($namaSupplier) ?></td>
                                 <td class="col-num mono-num"><?= e(formatRupiah($harga)) ?></td>
+                                <td class="col-num mono-num"><?= e(formatRupiah($hargaJual)) ?></td>
                                 <td class="col-num mono-num cell-strong"><?= e(number_format($stok, 0, ',', '.')) ?></td>
                                 <td>
                                     <span class="status-badge <?= e($status['badge_class']) ?>">
@@ -321,6 +324,7 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                     $namaSupplier = (string) ($row['nama_supplier'] ?? '');
                     $stok = (int) ($row['stok'] ?? 0);
                     $harga = $row['harga'] ?? 0;
+                    $hargaJual = $row['harga_jual'] ?? 0;
                     $thumbUrl = barangImageUrl(isset($row['gambar']) ? (string) $row['gambar'] : null);
                     $status = stockStatusInfo($stok);
                     ?>
@@ -367,6 +371,10 @@ $buildListUrl = static function (array $overrides = []) use ($activeFilters): st
                             <div>
                                 <dt>Harga</dt>
                                 <dd class="mono-num"><?= e(formatRupiah($harga)) ?></dd>
+                            </div>
+                            <div>
+                                <dt>Harga Jual</dt>
+                                <dd class="mono-num"><?= e(formatRupiah($hargaJual)) ?></dd>
                             </div>
                             <div>
                                 <dt>Stok</dt>

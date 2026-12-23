@@ -19,6 +19,7 @@ $values = is_array($formData ?? null) ? $formData : [
     'supplier_id' => '',
     'stok' => '0',
     'harga' => '0',
+    'harga_jual' => '0',
 ];
 ?>
 <section class="page-header">
@@ -164,6 +165,13 @@ $values = is_array($formData ?? null) ? $formData : [
                 </div>
             </div>
 
+            <div class="form-section-head">
+                <div>
+                    <h3 class="form-section-subtitle">Harga Jual</h3>
+                    <p class="form-section-desc">Harga jual barang dapat dihitung secara otomatis berdasarkan harga satuan dan markup tertentu.</p>
+                </div>
+            </div>
+
             <div class="form-grid-2">
                 <div class="form-field">
                     <label for="stok" class="form-label">Jumlah Stok <span class="req-mark" aria-hidden="true">*</span></label>
@@ -202,6 +210,24 @@ $values = is_array($formData ?? null) ? $formData : [
                         <p class="field-error" id="err-harga" role="alert"><?= e($formErrors['harga']) ?></p>
                     <?php endif; ?>
                 </div>
+
+                <div class="form-field">
+                    <label for="harga_jual" class="form-label">Harga Jual (Rp) <span class="req-mark" aria-hidden="true">*</span></label>
+                    <input
+                        type="number"
+                        id="harga_jual"
+                        name="harga_jual"
+                        class="form-input mono-num<?= !empty($formErrors['harga_jual']) ? ' is-invalid' : '' ?>"
+                        value="<?= e((string) ($values['harga_jual'] ?? '0')) ?>"
+                        min="0"
+                        step="0.01"
+                        required
+                        data-harga-jual-input
+                        <?= !empty($formErrors['harga_jual']) ? 'aria-invalid="true" aria-describedby="err-harga-jual"' : '' ?>
+                    >
+                    <?php if (!empty($formErrors['harga_jual'])): ?>
+                        <p class="field-error" id="err-harga-jual" role="alert"><?= e($formErrors['harga_jual']) ?></p>
+                    <?php endif; ?>
             </div>
 
             <div class="live-calc-bar" aria-live="polite">

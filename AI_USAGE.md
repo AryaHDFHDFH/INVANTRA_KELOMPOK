@@ -87,4 +87,81 @@ Sebagian besar kode backend awalnya dibuat oleh AI, kemudian saya pasang, uji, d
 
 ## Frontend (Arya)
 
-*Diisi oleh Arya.*
+**Alat AI:** ChatGPT (OpenAI), Gemini (Google)  
+**Waktu:** Desember 2026  
+**Peran AI:** Asisten perancangan UI/UX, pembuat draf kode, pemberi rekomendasi, dan pemeriksa kode.
+
+### Cara penggunaan
+
+1. Saya memberikan struktur repository, ketentuan tugas dosen, serta kebutuhan tampilan aplikasi INVENTRA kepada AI.
+2. AI membantu menganalisis struktur frontend dan memberikan rekomendasi perbaikan tanpa mengubah ketentuan maupun alur kerja backend.
+3. Saya menggunakan AI untuk membantu menyusun rancangan desain melalui dokumentasi `DESIGN.md` dan prompt implementasi UI.
+4. Perubahan tampilan dilakukan secara bertahap, mulai dari halaman login, dashboard, barang, kategori, hingga supplier.
+5. Saya memastikan perubahan tampilan tidak merusak fungsi PHP, Controller, dan integrasi dengan Model yang dikerjakan anggota backend.
+6. Saya memeriksa hasil perubahan pada aplikasi secara langsung dan melakukan perbaikan apabila ditemukan masalah.
+7. Saya mengelola perubahan frontend menggunakan Git agar pembaruan dapat dilacak melalui commit.
+
+### Rincian per file
+
+| File/Bagian | Bantuan AI | Yang saya kerjakan |
+|---|---|---|
+| `views/auth/login.php` | Rekomendasi desain, struktur UI, dan perbaikan tampilan | Menentukan dan menerapkan tampilan login |
+| `views/dashboard/` | Rekomendasi tata letak dan penyajian informasi | Menyesuaikan tampilan dashboard dengan kebutuhan aplikasi |
+| `views/barang/` | Rekomendasi desain tabel, form, dan komponen UI | Mengintegrasikan tampilan dengan data barang |
+| `views/kategori/` | Rekomendasi desain halaman dan form CRUD | Menyesuaikan tampilan kategori |
+| `views/supplier/` | Rekomendasi desain halaman dan form CRUD | Menyesuaikan tampilan supplier |
+| `views/layouts/` | Rekomendasi konsistensi komponen layout | Menyesuaikan header, navigasi, dan footer |
+| `assets/css/style.css` | Draf dan rekomendasi styling, responsive design, serta animasi | Memeriksa dan menerapkan perubahan CSS |
+| `assets/js/script.js` | Bantuan penyusunan dan perbaikan interaksi antarmuka | Mengintegrasikan dan menguji interaksi JavaScript |
+| `DESIGN.md` | Membantu menyusun dokumentasi standar desain UI | Meninjau dan menentukan kebutuhan desain |
+| `AI_USAGE.md` | Membantu penyusunan dokumentasi penggunaan AI | Memeriksa dan menyesuaikan isi dokumentasi |
+
+### Contoh permintaan ke AI
+
+- Meminta AI menganalisis struktur frontend INVENTRA sebelum memberikan rekomendasi perubahan.
+- Meminta rancangan ulang tampilan seluruh halaman agar memiliki konsistensi visual.
+- Meminta desain login yang lebih rapi dan profesional.
+- Meminta rekomendasi desain tabel, form, dashboard, navigasi, dan komponen lainnya.
+- Meminta perbaikan responsive design agar aplikasi nyaman digunakan melalui perangkat mobile.
+- Meminta agar perubahan UI tidak mengubah logika PHP, Controller, dan integrasi backend.
+- Meminta pemeriksaan terhadap kemungkinan error setelah perubahan CSS dan JavaScript.
+- Meminta bantuan menyusun dokumentasi `DESIGN.md` sebagai pedoman implementasi desain.
+
+### Pengujian yang saya lakukan
+
+| Pengujian | Hasil |
+|---|---|
+| Tampilan halaman login | Diperiksa melalui aplikasi |
+| Tampilan dashboard | Diperiksa melalui aplikasi |
+| Tampilan halaman barang | Diperiksa melalui aplikasi |
+| Tampilan halaman kategori dan supplier | Diperiksa melalui aplikasi |
+| Navigasi antarhalaman | Perlu pengujian akhir |
+| Tampilan pada perangkat mobile | Diperiksa dan dilakukan perbaikan |
+| Integrasi form dengan Controller | Perlu pengujian akhir |
+| Konsistensi tampilan setelah perubahan CSS | Diperiksa melalui aplikasi |
+
+### Masalah yang ditemukan dan diperbaiki
+
+| Masalah | Penyelesaian |
+|---|---|
+| Tampilan ant halaman belum konsisten | Dilakukan penyesuaian desain pada seluruh halaman |
+| Desain sebelumnya menggunakan pendekatan Bauhaus yang tidak lagi diinginkan | Mengubah arah desain menjadi lebih sederhana dan profesional |
+| Tampilan mobile mengalami masalah scrolling | Dilakukan perbaikan pada CSS dan JavaScript |
+| Beberapa komponen UI belum memiliki konsistensi visual | Menyesuaikan styling komponen |
+| Perubahan frontend berisiko memengaruhi struktur backend | Mempertahankan logika PHP dan fokus pada bagian antarmuka |
+
+### Yang saya pelajari
+
+- Memisahkan tanggung jawab View, Controller, dan Model dalam arsitektur MVC.
+- Memahami hubungan antara tampilan HTML dengan data yang dikirim oleh Controller.
+- Menggunakan CSS untuk membangun tampilan yang konsisten dan responsive.
+- Menggunakan JavaScript untuk menambahkan interaksi pada antarmuka.
+- Memahami pentingnya menjaga integrasi frontend dan backend ketika melakukan perubahan UI.
+- Menggunakan Git untuk mengelola perubahan dan riwayat pengembangan frontend.
+- Menyusun dokumentasi desain agar proses pengembangan antarmuka memiliki pedoman yang jelas.
+
+### Pernyataan
+
+AI digunakan sebagai alat bantu dalam proses perancangan, implementasi, dan pemeriksaan frontend. Saya tetap bertanggung jawab dalam menentukan kebutuhan tampilan, meninjau hasil yang diberikan AI, menerapkan perubahan pada repository, menguji aplikasi, serta memastikan perubahan frontend tidak merusak fungsionalitas aplikasi INVENTRA.
+
+Saya memahami bahwa bantuan AI tidak menggantikan tanggung jawab saya sebagai pengembang. Setiap perubahan yang digunakan dalam proyek harus diperiksa dan disesuaikan dengan kebutuhan serta ketentuan tugas perkuliahan.

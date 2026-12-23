@@ -219,6 +219,7 @@ $pctHabis = $countBarang > 0 ? round(($stats['habis'] / $countBarang) * 100, 1) 
                             <th scope="col">Kategori</th>
                             <th scope="col">Supplier</th>
                             <th scope="col" class="col-num">Harga Satuan</th>
+                            <th scope="col" class="col-num">Harga Jual</th>
                             <th scope="col" class="col-num">Stok</th>
                             <th scope="col">Status</th>
                             <th scope="col" class="col-actions">Aksi</th>
@@ -264,6 +265,7 @@ $pctHabis = $countBarang > 0 ? round(($stats['habis'] / $countBarang) * 100, 1) 
                                 <td><span class="category-pill"><?= e($row['nama_kategori'] ?? '') ?></span></td>
                                 <td class="cell-muted"><?= e($row['nama_supplier'] ?? '') ?></td>
                                 <td class="col-num mono-num"><?= e(formatRupiah($row['harga'] ?? 0)) ?></td>
+                                <td class="col-num mono-num"><?= e(formatRupiah($row['harga_jual'] ?? 0)) ?></td>
                                 <td class="col-num mono-num cell-strong"><?= e(number_format($stok, 0, ',', '.')) ?></td>
                                 <td><span class="status-badge <?= e($status['badge_class']) ?>"><?= e($status['label']) ?></span></td>
                                 <td class="col-actions">

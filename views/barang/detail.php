@@ -16,6 +16,7 @@ $namaKategori = (string) ($item['nama_kategori'] ?? '-');
 $namaSupplier = (string) ($item['nama_supplier'] ?? '-');
 $stok = (int) ($item['stok'] ?? 0);
 $harga = is_numeric($item['harga'] ?? null) ? (float) $item['harga'] : 0.0;
+$hargaJual = is_numeric($item['harga_jual'] ?? null) ? (float) $item['harga_jual'] : 0.0;
 $imageName = isset($item['gambar']) && is_string($item['gambar']) ? $item['gambar'] : null;
 $imageUrl = barangImageUrl($imageName);
 $status = stockStatusInfo($stok);

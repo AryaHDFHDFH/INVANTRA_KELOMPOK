@@ -174,6 +174,7 @@ class BarangController
             'supplier_id' => '',
             'stok' => '0',
             'harga' => '0',
+            'harga_jual' => '0',
         ], $old);
 
         require __DIR__ . '/../views/layouts/header.php';
@@ -196,6 +197,7 @@ class BarangController
             'supplier_id' => trim((string) ($_POST['supplier_id'] ?? '')),
             'stok' => trim((string) ($_POST['stok'] ?? '')),
             'harga' => trim((string) ($_POST['harga'] ?? '')),
+            'harga_jual' => trim((string) ($_POST['harga_jual'] ?? '')),
         ];
 
         $errors = $this->validate($raw);
@@ -220,6 +222,7 @@ class BarangController
                 'supplier_id' => (int) $raw['supplier_id'],
                 'stok' => (int) $raw['stok'],
                 'harga' => (float) $raw['harga'],
+                'harga_jual' => (float) $raw['harga_jual'],
                 'gambar' => $uploadedFilename,
             ];
 
@@ -282,6 +285,7 @@ class BarangController
             'supplier_id' => (string) ($barang['supplier_id'] ?? ''),
             'stok' => (string) ($barang['stok'] ?? '0'),
             'harga' => (string) ($barang['harga'] ?? '0'),
+            'harga_jual' => (string) ($barang['harga_jual'] ?? '0'),
         ];
 
         require __DIR__ . '/../views/layouts/header.php';
@@ -323,6 +327,7 @@ class BarangController
             'supplier_id' => trim((string) ($_POST['supplier_id'] ?? '')),
             'stok' => trim((string) ($_POST['stok'] ?? '')),
             'harga' => trim((string) ($_POST['harga'] ?? '')),
+            'harga_jual' => trim((string) ($_POST['harga_jual'] ?? '')),
         ];
 
         $errors = $this->validate($raw);
@@ -356,6 +361,7 @@ class BarangController
                 'supplier_id' => (int) $raw['supplier_id'],
                 'stok' => (int) $raw['stok'],
                 'harga' => (float) $raw['harga'],
+                'harga_jual' => (float) $raw['harga_jual'],
                 'gambar' => $finalImage,
             ];
 
@@ -443,6 +449,9 @@ class BarangController
 
         if (!is_numeric($raw['harga']) || (float) $raw['harga'] < 0) {
             $errors['harga'] = 'Harga satuan/jual harus berupa angka 0 atau lebih.';
+        }
+        if (!is_numeric($raw['harga_jual']) || (float) $raw['harga_jual'] < 0) {
+            $errors['harga_jual'] = 'Harga jual harus berupa angka 0 atau lebih.';
         }
 
         return $errors;

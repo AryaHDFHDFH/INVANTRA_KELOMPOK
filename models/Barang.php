@@ -46,9 +46,9 @@ class Barang
     public function insert(array $data): bool
     {
         $sql = 'INSERT INTO barang
-                    (kode_barang, nama_barang, kategori_id, supplier_id, stok, harga, gambar)
+                    (kode_barang, nama_barang, kategori_id, supplier_id, stok, harga, harga_jual, gambar)
                 VALUES
-                    (:kode_barang, :nama_barang, :kategori_id, :supplier_id, :stok, :harga, :gambar)';
+                    (:kode_barang, :nama_barang, :kategori_id, :supplier_id, :stok, :harga, :harga_jual, :gambar)';
 
         $stmt = $this->db->prepare($sql);
         $stmt->bindParam(':kode_barang', $data['kode_barang'], PDO::PARAM_STR);
@@ -57,6 +57,7 @@ class Barang
         $stmt->bindParam(':supplier_id', $data['supplier_id'], PDO::PARAM_INT);
         $stmt->bindParam(':stok', $data['stok'], PDO::PARAM_INT);
         $stmt->bindParam(':harga', $data['harga'], PDO::PARAM_STR); // PDO tidak punya tipe desimal
+        $stmt->bindParam(':harga_jual', $data['harga_jual'], PDO::PARAM_STR); // Jika ada kolom harga_jual
         $stmt->bindParam(':gambar', $data['gambar'], PDO::PARAM_STR);
 
         return $stmt->execute();
@@ -72,6 +73,7 @@ class Barang
                     supplier_id = :supplier_id,
                     stok = :stok,
                     harga = :harga,
+                    harga_jual = :harga_jual,
                     gambar = :gambar
                 WHERE id = :id';
 
@@ -82,6 +84,7 @@ class Barang
         $stmt->bindParam(':supplier_id', $data['supplier_id'], PDO::PARAM_INT);
         $stmt->bindParam(':stok', $data['stok'], PDO::PARAM_INT);
         $stmt->bindParam(':harga', $data['harga'], PDO::PARAM_STR);
+        $stmt->bindParam(':harga_jual', $data['harga_jual'], PDO::PARAM_STR); // Jika ada kolom harga_jual
         $stmt->bindParam(':gambar', $data['gambar'], PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
